@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  heic-converter:
+    build: .
+    container_name: heic-to-jpg-converter
+    volumes:
+      # Mount local directories for input/output
+      - ./input:/app/input
+      - ./output:/app/output
+    environment:
+      - QUALITY=95
+    # Override command to run conversion
+    command: python convert.py /app/input /app/output
